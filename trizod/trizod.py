@@ -63,7 +63,7 @@ def parse_args():
         '--output-prefix', default='./trizod_dataset',
         help='Prefix (and path) of the created output file.')
     io_grp.add_argument(
-        '--output-format', choices=['json', 'csv'], default='csv',
+        '--output-format', choices=['json', 'csv'], default='json',
         help='Output file format.')
     io_grp.add_argument(
         '--cache-dir', default='./tmp',
@@ -158,10 +158,10 @@ def parse_args():
     
     scores_grp = parser.add_argument_group('Scoring Options')
     scores_grp.add_argument(
-        '--score-types', nargs='+', choices=['zscores', 'pscores', 'corrected'], 
-        default=['zscores','pscores'],
+        '--score-types', nargs='+', choices=['zscores', 'gscores', 'corrected'], 
+        default=['zscores','gscores'],
         help='Which type of scores are created: Observation count-independent zscores (zscores), '
-        'original CheZOD zscores (chezod) or geometric mean of observation probabilities (pscores).')
+        'original CheZOD zscores (chezod) or geometric mean of observation probabilities (gscores).')
     scores_grp.add_argument(
         '--offset-correction', action=argparse.BooleanOptionalAction, default=True,
         help='Compute correction offsets for random coil chemical shifts')
@@ -642,8 +642,8 @@ def compute_scores(entry, stID, entity_assemID, entityID,
                 scores.append(scoring.compute_zscores(ashwi3, k3, cmp_mask, corr=True))
             elif 'zscores' == score_type:
                 scores.append(scoring.compute_zscores(ashwi3, k3, cmp_mask))
-            elif 'pscores' == score_type:
-                scores.append(scoring.compute_pscores(ashwi3, k3, cmp_mask))
+            elif 'gscores' == score_type:
+                scores.append(scoring.compute_gscores(ashwi3, k3, cmp_mask))
             else:
                 raise ValueError
         k = k3

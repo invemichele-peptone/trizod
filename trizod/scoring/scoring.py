@@ -119,7 +119,7 @@ def compute_zscores(ashwi3, k3, mask, corr=False):
     cdfs3_[maxi+1:] = np.nan
     return cdfs3_
 
-def compute_pscores(ashwi3, k3, mask, quotient=2.0, limit=4.0):
+def compute_gscores(ashwi3, k3, mask, quotient=2.0, limit=4.0):
     indices = np.where(np.any(mask,axis=1))
     mini, maxi = indices[0][0], indices[0][-1]
 

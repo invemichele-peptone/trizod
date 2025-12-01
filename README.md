@@ -10,6 +10,14 @@ Validation against DisProt annotations demonstrates substantial agreement yet hi
 ## Installation
 
 ## Usage
+First download all BMRB entries
+```
+python download_bmrb.py --output-dir ./bmrb_data --workers 64
+```
+then run trizod to build the dataset
+```
+python -m trizod.trizod --processes 64 --input bmrb_data --filter-defaults tolerant --output-prefix TODAY/tolerant
+```
 
 ## Datasets
 
